@@ -20,6 +20,9 @@ Each extra rule comes from a real design session where the user found a problem 
 12. On a phone the main object gets most of the screen; controls collapse to one row each.
 13. Automatic language detection still needs a visible manual switch.
 14. Beside a film, one ruled column (question, line, chapters); re-check every layout variant after a shared edit.
+15. A learning product's look is chosen by the learner's mood, not by the school metaphor.
+16. Every band of the page gets the design pass, the footer included.
+17. For a series, decide the address of each unit before the first link is public.
 
 ## Blind test result
 
