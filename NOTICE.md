@@ -1,12 +1,12 @@
 # Notices
 
-This repository redistributes **impeccable 4.8.0** by Paul Bakaus (https://github.com/pbakaus/impeccable, npm package `impeccable`), licensed under the Apache License 2.0. See `LICENSE`.
+This repository redistributes **impeccable 4.13.1** by Paul Bakaus (https://github.com/pbakaus/impeccable, npm package `impeccable`), licensed under the Apache License 2.0. See `LICENSE`.
 
 ## Changes from upstream
 
 - `skills/impeccable/SKILL.md`: a section titled "Additions (not upstream)" is appended at the end. Its text is the same as `patch.md`.
 - `patch.md`, `README.md`, `README.zh-CN.md`, `NOTICE.md`, `install.js`, `package.json`: new files.
-- `agents/`: the 4 agent files the upstream installer writes to `~/.claude/agents/`, copied unchanged.
+- `agents/`: the 5 agent files the upstream installer writes to `~/.claude/agents/`, copied unchanged.
 - No other upstream file is changed.
 
 ## Upstream third-party notices

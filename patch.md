@@ -14,6 +14,8 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Fix:** before proposing any world, screenshot 8–12 real comparable sites (for a fact-check or testing site: fact-checkers, testing labs, evaluation leaderboards, data journalism) at a 1440 viewport, plus 2–3 detail pages and mobile. Write per site what it does well and what to avoid. Each proposed direction names the reference it borrows from and the concrete device it takes (e.g. RTINGS score chips, PolitiFact verdict stamp, The Pudding numbered colour covers).
 - **Verify:** the direction proposal shows the reference screenshots next to each direction, and every direction cites at least one real site and one borrowed device.
 
+- **Follow-up:** when this rule is skipped, worlds derived from the brief and the concept roll alone can each pass the finish reviewer and still be rejected by the user, round after round. Verify: before round 1 of any redesign, the reference board exists and the user has named at least one site they like; a reviewer's ship never counts as the user's approval.
+
 ### After a rejected round, evolve the incumbent before proposing a rebuild
 
 - **Cause:** after the reference board, a new build from the recommended direction was offered. The user asked to keep improving the existing design instead. The incumbent world already had the identity the user had chosen. Its weakness was missing devices, not the wrong world.
@@ -103,3 +105,158 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Cause:** the course site put twelve lessons on one page, opened with `#lesson-N`. The user asked what happens when the content grows. One series fits one page; a second series, or a lesson that must be found by search or shared with its own preview, does not. The addresses were never written down, so the first public link would have fixed them by accident.
 - **Fix:** when the content is a series, write three lines in the design proposal: the unit and its address, the container and its address, and what the home page shows with 2 containers and 50 units. Build only what today's content needs, but choose addresses that still hold then, and say what triggers the split (the second series; search or share previews per unit).
 - **Verify:** the proposal has the three lines. Before any link goes into a video description or a profile, open that link form on the preview build; the plan names how an old link still works after the split.
+
+### A page that only routes still answers what, how and what next; the header names the content type
+
+- **Cause:** the first version of a home page was a heading plus one link to the course, and the downloads page was a heading plus one file link. Both passed every test, and the user called both too simple and empty. A page whose only job was to route was treated as needing no content. The course page also never said it was a course, and the header had no entry for courses, so the visitor could not tell which kind of page they were on.
+- **Fix:** every page a visitor can land on answers three questions on its own: what this is (a picture or an example, not only a sentence), how to use it (3–4 numbered steps), and what to do next (a primary action plus a preview of each item behind a link: a thumbnail, its contents, a count such as "2 of 12 out"). A container page carries a visible type label (an eyebrow such as "Course · <name>"), and the header has an entry of the same word. When the new header entry does not fit the phone row, move the least-used entry to the footer on phones; do not shrink the tap targets.
+- **Verify:** for each page, cover the header and the footer in the 320 and 1440 screenshots: the page still shows a picture or example, the steps, and a preview of each linked item. The word in the eyebrow, the header entry and the home-page section heading is the same. At 320 px the header is one row, every target is 44 px or more, and the entry that moved is in the footer. After adding a text line above a heading, run the layout-shift check with slow fonts.
+
+### A relation map draws every relation it claims, and joined items sit together
+
+- **Cause:** a map of a course's items showed lines for one kind of relation only (parts). The words that join items had no line, so a third of the items stood alone. Positions were placed by hand and ignored relations: two halves of one word sat at opposite edges. Lines for items not yet reached were so faint that a new visitor saw scattered dots. The tests checked only that every item was inside the map.
+- **Fix:** generate the lines from the content data, one line kind per relation kind (here: dotted = one item is a part of the other, solid = the two items make a word), and print a one-line legend under the map. Lay out by group: joined items sit near each other and groups have space between them. Unlit lines stay readable (opacity about .8), so the structure shows before any progress. An item with no relation gets one from the content (a pair, a set) or is listed as an allowed exception.
+- **Verify:** a test reads the rendered map: every item has at least one line; every relation in the data is a line of its kind; the longest line is under a set length (130 on a 1100-wide map); no two tap squares overlap; the legend names each line kind. See the test fail on the old map first. Then look at the 1440 and 390 screenshots with nothing lit: you can name each group without the brief.
+
+### A home screen states each fact once; the glance chart stays, its copies go
+
+- **Cause:** a task app's home showed the same counts four times: a summary sentence, a dot timeline of every open item, a stacked progress bar with a five-item legend, and the list's section headings. List rows also carried an "urgent" chip under the "urgent" heading, the sidebar had six kind filters, and an onboarding card ran three lines. The user said the home was too complex. Each part had been added in an earlier round to answer a separate request for richer visuals, and no round counted how often one number was shown. The first fix also cut the dot timeline and moved it to a separate view; the user asked for it back, because it was the part that gave the state at a glance. The copies around it were the problem.
+- **Fix:** on a task home, list every number and label on the first screen and the place each one appears. Keep one sentence on top (what is urgent, the oldest wait), the one glance chart, then the list. Cut the copies around them, not the glance chart: a second chart or bar of the same counts, its legend, a chip that repeats its section heading. Cut sidebar filters that another view already covers. Make an onboarding hint one quiet line that can be closed.
+- **Verify:** on the 1440 and 390 first screens, count how often each number appears: every count shows at most twice (the summary and the heading it belongs to), and the glance chart is still there. Before cutting a chart on a "too complex" note, ask or keep it: it may be the part the user reads first. No row chip repeats its section heading. The first list row is above the fold at 1440 and starts within the first 600 CSS px at 390.
+
+### Model the domain process with the user before a stage becomes a "jam"
+
+- **Cause:** an operations dashboard drew one road (request → information complete → policy decided → done) and painted "until the policy is decided" red as the jam. The user explained that a policy is not a waiting stage: most cases reuse an existing policy from a rule table and are answered fast; only cases that need a new judgment wait, and that judgment then becomes a new policy. The stage list had been taken from the database's timestamp fields, not from how the team works, and the chosen form was built on it for three rounds before anyone checked.
+- **Fix:** before encoding stages, write the process in one paragraph in the user's words: which cases take which path, what is reused, what accumulates, who decides. Ask the user to confirm it. A timestamp field is not automatically a stage. When cases split into paths (here "existing policy" vs "new judgment"), draw one lane per path on one shared scale, and show what accumulates (new policies per week, confirmed policies, kinds with almost no policy) as its own section, not as a stage.
+- **Verify:** the design proposal has the confirmed process paragraph. Each drawn stage is a period where a case actually waits for someone; each thing that accumulates has its own counter or chart. The headline sentence reads true to the user in their own words.
+
+### Measure contrast where the text sits, not at the gradient stop a scanner picks
+
+- **Cause:** the static detector reported about 1:1 contrast for a section with white text on a light colour. The section's background was a gradient from a light page colour to a dark night colour; the light colour was an early stop, and no text sat there. Measured on the rendered page, the text was 10:1 or better. Changing the colours on the scanner's word would have fixed nothing, and an ignore alone would have left the section with no contrast check at all.
+- **Fix:** when text sits on a gradient or an image, measure the rendered page: for each text element, take the background colour at its top edge (interpolate the gradient stops at that y) and compute the ratio against its computed colour. If it passes, add the narrowest ignore for the scanner, and in its reason name the test that now checks this section. If it fails, move the text or the stop, not only the colour.
+- **Verify:** the rendered-contrast test fails once on a deliberately broken layout (for example, cut the top padding so the text moves onto the light stop), then passes on the real one. The ignore's reason names that test.
+
+### Headline lettering comes from the same medium as the art it sits on
+
+- **Cause:** the user offered a platform-made cover (a brush-lettered headline over ink-wash art) as the model. The first sample kept its layout but set the headline in a geometric display face, and the user found the type weaker than the reference. The layout had been copied and the typeface treated as a free choice; on brush-and-ink art a geometric face reads as a label stuck on top.
+- **Fix:** when a reference is offered as the model, list what carries its look before building (layout, lettering style, fill, edge, shadow), and match each one or say which one you change and why. Take the display face from the medium of the artwork (a brush face for ink art), then give it the weight the reference has: a few px of added stroke, a gradient fill, a light inner edge, a dark outer edge and a drop shadow.
+- **Verify:** before showing it, put the new piece beside the reference at the size people see it (for a cover, a phone grid thumbnail): headline and art read as one drawing. The build fails when the face lacks a glyph of the headline.
+
+### An icon inside a filled shape is centred by layout, and the centring is measured
+
+- **Cause:** each section title had a white line icon inside a filled circle. The circle centred the icon with `text-align: center` and `line-height`, and the SVG kept an inline `vertical-align` offset copied from the rule for icons that sit beside text. The icon rendered almost 1 mm below centre in a 6 mm circle. Whole-page images at screen resolution did not show it; the user saw it at once.
+- **Fix:** an icon inside a badge, circle or button is a flex or grid child. The container gets `display: flex; align-items: center; justify-content: center`; the icon gets `display: block` and no `vertical-align`. A baseline offset belongs only to an icon that sits inline next to text.
+- **Verify:** measure, do not eyeball. Render at high resolution (400 dpi for print), take the bounding box of the icon's pixels and of the shape, and compare the centres against a limit (for example 0.25 mm). The check must fail on the broken layout before it passes on the fixed one. Also view one icon enlarged; a full-page image hides a 1 mm offset.
+
+### In running text, emphasis is the accent colour at regular weight; bold is for labels
+
+- **Cause:** key words inside sentences were set in bold black, next to row labels that were already bold in the accent colour. About ten bold words in three blocks made the text look spotted, and the user asked for another way to mark them. A sibling version of the same document already marked the same words with the accent colour only.
+- **Fix:** keep bold for structure (labels, headings, lead-ins). Inside a sentence, mark a word with the accent colour at the body weight. One document uses one emphasis device for one purpose.
+- **Verify:** search the text cells for bold tags; the count is 0. At reading size, squint at one block: the labels form a column and no single word in the sentences is darker than its neighbours.
+
+### Adjacent full-width punctuation is squeezed; a short dash is replaced by a real en dash
+
+- **Cause:** a CJK page was set in a full-width sans face. Each full-width mark carries half an em of blank, so a closing bracket followed by a comma or full stop left a one-em hole, and a line with three brackets looked torn. The same face drew the en dash as short as a hyphen, so a year range read as hyphenated; and the middle dot is full-width, so spaces around it doubled the gap. None of this showed in full-page images; it showed at once in enlarged crops during a polish pass the user asked for.
+- **Fix:** squeeze adjacent marks: a closing bracket before another mark, and a mark before an opening bracket, each lose their blank half. In a browser use `text-spacing-trim` where supported; in a PDF renderer wrap the first mark in a span with `letter-spacing: -0.5em`, generated by script and never typed by hand. Set date ranges in a Latin face that has a true en dash, with tabular figures. Put no spaces around a full-width middle dot.
+- **Verify:** a polish pass reads every block in enlarged crops (180 dpi or more for print), not full pages. Search the output for a closing bracket followed by a mark outside the squeeze span; the count is 0. The font list of the PDF shows the Latin face on the date column.
+
+### A second pass on one component: every state rendered, and a look by someone who did not make it
+
+- **Cause:** the user asked for a small floating card to be improved. The pass moved parts around (the actions into one row, two grey labels to the right edge, a link at the foot) and was checked on two screenshots. The user sent the new card back and asked again: four rows of equal weight, labels scattered at the right, a fixed width around a one-word entry, a bold link that drew the eye most, and nothing that tied the card to the word it explained. A rearrangement had been shipped as a redesign.
+- **Fix:** when the user asks a second time for the same component, stop arranging. Render every state it has (waiting, least content, full, saved, error) and look at each. Give it one job per row and one rule at most; size it to its content between a least and a greatest width; tie it to what it belongs to; put what is missing in one quiet line with the way to fix it. Before shipping, hand the screenshots and the design file to a reviewer that did not make it, ask for a short list of material fixes, and take or decline each in writing.
+- **Verify:** the commit names the states that were looked at and lists the reviewer's findings with what was done about each. The design file's paragraph for the component is rewritten in the same commit.
+
+### A floating card is checked by where it is, and its screenshot is taken when it has stopped moving
+
+- **Cause:** a floating card was placed again on every draw. The element it was placed by had been replaced by a redraw, had no box, and the card landed far above the picture. Every browser test passed, because the tests read the card's text and the text was all there; two of three screenshots showed no card. The review screenshots also caught the card half transparent, in the middle of its entrance.
+- **Fix:** a floating element keeps the last box its anchor had; an anchor without a box was replaced, not moved. The browser tests measure the card against what it belongs to (its edge within a few pixels of the anchor, inside the container) after every step that redraws the anchor. Screenshots for review are taken with animations finished.
+- **Verify:** the position check is seen failing once before the fix; a fault that removes the "keep the last box" line makes a test fail. Every review screenshot shows the card opaque.
+
+### A note about what is missing is read next to the controls on the same card
+
+- **Cause:** a small card said that pronunciation and explanations need an API key. Right above the note, a speaker button said the word aloud without a key, and the user asked why the note claimed that. The author had meant the written reading (phonetic notation) and used the word that a user reads as "how it sounds". The same word also labelled a field in an edit form.
+- **Fix:** before a line says what is missing or locked, list what the same card already does, and name only what is really absent, in the words the user would use for it. One thing has one name on every surface.
+- **Verify:** a test fails when the note contains the wrong word; a search of the interface text for that word returns nothing.
+
+### A logo is chosen from candidates drawn at the sizes it ships at, and each is asked "what else does this look like?"
+
+- **Cause:** a toolbar icon was redesigned. Three rounds of candidates were reasoned in words and all were misread once drawn: separate pills over a bar read as a face, a taller block on a line read as a slider control, two bare lines on a coloured square read as an emoji. The old icon was a dark blob at 16px and had no source file.
+- **Fix:** draw every candidate as data and render one sheet: every shipped size, on a light and a dark toolbar, on white and black, and next to the wordmark. For each candidate, write the first other thing it looks like; a wrong first reading rules it out. Prefer a mark that is a real part of the product in miniature. Draw the smallest sizes on whole pixels instead of scaling the large drawing. Keep the drawing in one file, render it with a script, and check that the files match.
+- **Verify:** the sheet is looked at before the commit, and the commit lists the rejected candidates with their misreading. A rule fails when an icon file is not what the drawing gives.
+
+### A settings page has no save button, and a form survives a redraw
+
+- **Cause:** a user reported that a credential could not be saved. The settings were stacked fields with a paragraph of help each and one save button. A background redraw waited until the field lost the focus and rebuilt the form between mouse-down and mouse-up, so the click was lost with the typed value. Nothing on the page said whether a stored credential works.
+- **Fix:** settings are groups of rows (name and one line of help on the left, the control on the right). Each control stores its value on input, and the row says that it was stored or that it was not. A credential row gets show/hide, a link to where it is made, and a test button that makes a free request and says in one line what is wrong and what to do. Help is one line per row. State that is not stored is drawn in place, because a redraw takes the focus out of the control in use.
+- **Verify:** a browser test types without leaving the field and reads storage; it clicks with mouse-down, a pause and mouse-up while another tab writes. Screenshots wide, dark and at phone width are looked at.
+
+### A control added to another product's interface sits beside that product's own control for the same job
+
+- **Cause:** an extension put its two buttons into a free corner of a video player, shown on hover. The user found them far away and easy to miss, and asked whether they should go inside the content they control. The corner was chosen because it was free, not because a viewer looks there: for that job the eye goes to the player's own bar.
+- **Fix:** read the host's real DOM first (a probe on the live page: the chain of parents, the siblings, their box and computed display). Put the buttons into the host's bar directly beside its control for the same job, in the host's own button box and icon size, so they come and go with that bar. Not inside the content they control: that content is gone when the function is off, changes size, and has its own click targets. Keep the old place as the fallback when the bar is not found, and ask again at every draw, because a host builds its bar late and rebuilds it.
+- **Verify:** a browser test reads the order of the bar's children, that the added buttons have the size of the host's and stand in its row edge to edge, and a second player without a bar. On the live page the positions are read as numbers; a cropped screenshot of the bar is looked at.
+
+### Records the user keeps apart get one set per view; a filter whose default is "all" is a mixed list
+
+- **Cause:** a user asked for a saved-word list to be kept apart by language. The list was one table of every language with a dropdown that started at "all": a word of one language stood between words of another. The filter existed, but the default was the mix, and a secondary section and the exported file were never filtered at all.
+- **Fix:** the set is the first choice of the view, not a filter in the toolbar: a row of the sets next to the title, each with its count, one open at a time, no "all". Everything on the page belongs to the open set: the list, the search results, the secondary sections, the exported file and its name. The view opens on the set of the item saved last. A set exists for anything the user has in it, so nothing becomes unreachable; with one set there is no row. The open one differs by fill, border and colour, not by weight, so choosing moves nothing.
+- **Verify:** a browser test with several sets (full, empty but with secondary items) reads the row, the list, the secondary sections and the file, deletes the last item of a set, and checks one set alone; each fault is caught. The screenshot of the row is looked at.
+
+### A switch drawn from a checkbox is checked for contrast in its off state, on both grounds
+
+- **Cause:** three switches were styled the usual way (light-grey track, surface knob when off). A reviewer measured the off track at 1.3:1 against the card in both themes, and in dark mode the knob was the card's own colour, so the row looked empty. The screenshots showed it; the maker read "off" into it because they knew a switch was there.
+- **Fix:** an off switch is a 1.5px outline in the dim text colour with a dim knob (3:1 or more against the card); on is a filled track with a surface knob. A switch whose effect depends on another switch dims its row and says what it waits for, but stays settable. A keycap next to a control's name is hidden from assistive technology, and the row's help is the control's description.
+- **Verify:** the off state is looked at in light and dark screenshots with the question "would someone who did not build this see a control here?"; a browser test reads the accessible name and description.
+
+### When the user is the judge, the answer buttons look the same; a readout beside a growing element keeps its final shape
+
+- **Cause:** in a learning game the student judges the computer's guess with three answers. One answer was the orange primary button, so the page pointed at it while the student was supposed to decide. On the same page a count label shared a row with a tally that grows with each guess; after a few guesses the label wrapped and the row grew, so the keypad below moved under the finger. Before the first guess the main action was below a 375×667 screen.
+- **Fix:** answer buttons for a judgement the user makes get one style; only a real next step (submit, continue) is primary. A readout next to something that grows (a tally, chips, a timer) takes its widest layout from the start, and a list that grows during use stays one row on phones and scrolls to its newest item. On short phones, readouts that say nothing new before the first action wait for it, so the action is in the first screen.
+- **Verify:** a browser test reads the background of each answer button (one value), reads the readout height after every step (no change), and measures the action button's bottom at 375×667 before the first action; each check fails once on the broken code.
+
+### A button's label stays on one line: test the lines, not the text
+
+- **Cause:** a popover card sets `overflow-wrap: anywhere` so long glosses break; its buttons inherit it. With a status text in the same flex row, one button shrank and its two-word label broke inside itself. The browser test read the label's text, which was right, so it passed.
+- **Fix:** a container that breaks text anywhere gets rows that wrap (`flex-wrap: wrap`), so a whole item moves to the next line instead of a button being squeezed; a label never breaks inside itself. The test checks lines: every visible button's text rects are grouped by line, and more than one line fails. Buttons that hold running text (a transcript row) are named and left out.
+- **Verify:** the scan runs on every open page at the end of every browser test; the state that broke (the fullest card) is also asserted in its own test, and a fault that removes the wrap is caught with the button's name.
+
+- **Follow-up:** a scan that runs only on a test's final state misses states that close again (an opened table row), and a scan of `button` misses links drawn as buttons. Run the scan inside each opened state at desktop and phone width, and include links styled as buttons. A detail row (colspan) with nowrap content stretches an auto-layout table's columns, and a grid's `auto` column never shrinks below its min-content: use `contain: inline-size` on the detail row's children and `minmax(0, 1fr)` columns, and let only the long part (a title) truncate while short parts (a label, a time) keep their size. Verify: column widths are equal before and after opening the row.
+
+### A CJK or Thai heading breaks at phrases, never inside a word
+
+- **Cause:** Chinese and Japanese have no spaces, and Thai phrases are spaced but carry no commas, so a large heading in a narrow column breaks anywhere, inside a word. `text-wrap: balance` does not prevent it. A second trap from the same fix: an icon wrapper reused another component's class name and took that component's absolute position, so it vanished above the heading.
+- **Fix:** wrap each heading piece (cut after a comma, full stop, ideographic comma or a space) in a `display: inline-block` span, keeping the text's own spacing between pieces (none in Chinese, a space in Latin scripts); give Japanese headings `word-break: auto-phrase`; give a script whose phrases run long (Thai) a smaller display size so one phrase fits the column. Name every component's classes uniquely.
+- **Verify:** screenshot the hero in Chinese, Japanese and Thai at 1440 and 390 and read every heading line: each line ends at a punctuation mark or a phrase boundary.
+
+- **Follow-up:** a space inside Chinese or Japanese text only stands beside a Latin word (a brand name): it is no cut, or the name ends up alone on a line. In Thai a Latin word joins the phrase after it. Verify with a heading that mixes a Latin name with CJK or Thai, at 390.
+
+### A no-wrap heading step sets its size from its longest step; overflow inside a column counts
+
+- **Cause:** a heading made of steps, each `white-space: nowrap`, grew with a higher-ranking rule until one long step (in one language) ran out of its text column over the next element. The check compared only scrollWidth with the viewport; an overflow that stays inside the page passes it.
+- **Fix:** estimate the longest step's width in em at build time and set the size to `min(max size, 100cqi / that width)`, per language.
+- **Verify:** every screenshot round measures each step's right edge against its column's right edge, in every language; all gaps ≥ 0.
+
+### Feature screenshots zoom to the part that matters on a phone
+
+- **Cause:** real desktop screens of a product, scaled to phone width, left the key UI's text at a few pixels: the feature is shown but cannot be read.
+- **Fix:** give each screenshot a zoom and an offset (`--z`, `--x`, `--y`); on a phone, crop to the region that carries the feature instead of shrinking the whole frame.
+- **Verify:** at 390, in every language that has its own screenshots, the key UI is whole and does not touch or cross the frame edge.
+
+### Three tiers of text get three greys
+
+- **Cause:** a subtitle shows the line being spoken in white, its translation in a warm grey, and the rest of a long sentence around it. The context used the translation's grey (11.7:1 on the plate), so it was almost as bright as the spoken line; the user asked for the grey to be darker. Two tokens served three tiers.
+- **Fix:** give every tier its own token: focus, secondary (still read), context (skipped). Here the context moved to the mute grey (6.7:1), one step below the translation.
+- **Verify:** compute each tier's contrast ratio on its background; the three values differ clearly (for example 17.7 / 11.7 / 6.7) and the lowest is ≥ 4.5. Screenshot a state where all three show at once.
+
+### Walk every feature as a user: every way to close it, every wait to its end
+
+- **Cause:** a popover over a host page (a video player) closed on a click beside it and played the video on; the host took the same click as pause, so the video stopped. A card's loading skeleton stayed for good when its request never answered. The tests covered each happy path in a stand-in host that did not react to clicks.
+- **Fix:** a click that closes a popover over a host page is used up; the host's own controls keep theirs. Every wait has a time limit, then a message that says what happened and a retry button; the request path retries once by itself. Give the stand-in the host behaviour the feature meets.
+- **Verify:** a test closes each overlay every way (Esc, a click on the host's content, a click on the host's controls) and checks the host state after; a test with a request that never answers checks that the loading UI ends in a message with a working retry.
+
+
+### A body of work is shown by the works themselves, not by icons drawn for them
+
+- **Cause:** a home page that indexes many of the author's works (interactive pages, sites, video series) drew each featured work as a hand-coded SVG object (a vase, a scroll, a jar). Two metaphor worlds built around those drawings were rejected as crude: the emblems were generic clip-art that said nothing about each work. Screenshots of the real works were far richer than anything drawn.
+- **Fix:** on a portfolio or works index, capture the real first viewport of every work (`impeccable shot <url> --viewport 1280x800`, in parallel) before proposing directions, and use those captures as the page's imagery. Each direction decides how the real covers are framed and ordered; it never replaces them with drawn emblems. Draw an icon only for a work that has no visual surface.
+- **Verify:** before the decision round, a contact sheet of every capture exists and each direction's sketch uses real captures; after the build, every featured work shows its own screenshot and no drawn emblem stands in for one.

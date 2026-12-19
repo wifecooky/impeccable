@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Installs this repo into Claude Code: the patched skill, the 4 upstream agents,
+// Installs this repo into Claude Code: the patched skill, the 5 upstream agents,
 // and the upstream design detector hook in settings.json.
 //   npx github:wifecooky/impeccable [--force] [--no-hooks]
 // Honours CLAUDE_CONFIG_DIR like Claude Code; default ~/.claude.
@@ -33,7 +33,9 @@ fs.rmSync(skill, { recursive: true, force: true });
 fs.cpSync(path.join(__dirname, "skills", "impeccable"), skill, { recursive: true });
 // npm may drop the executable bit when it packs a git dependency.
 const bins = path.join(skill, "scripts", "bin");
-for (const p of [launcher, ...fs.readdirSync(bins).map(d => path.join(bins, d, "impeccable"))])
+// Upstream 4.13 ships no engine binary; the launcher downloads it on first run.
+const engines = fs.existsSync(bins) ? fs.readdirSync(bins).map(d => path.join(bins, d, "impeccable")) : [];
+for (const p of [launcher, ...engines])
   if (fs.existsSync(p)) fs.chmodSync(p, 0o755);
 
 // 2. Agents, unchanged from upstream.
