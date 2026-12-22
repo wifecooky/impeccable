@@ -260,3 +260,108 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Cause:** a home page that indexes many of the author's works (interactive pages, sites, video series) drew each featured work as a hand-coded SVG object (a vase, a scroll, a jar). Two metaphor worlds built around those drawings were rejected as crude: the emblems were generic clip-art that said nothing about each work. Screenshots of the real works were far richer than anything drawn.
 - **Fix:** on a portfolio or works index, capture the real first viewport of every work (`impeccable shot <url> --viewport 1280x800`, in parallel) before proposing directions, and use those captures as the page's imagery. Each direction decides how the real covers are framed and ordered; it never replaces them with drawn emblems. Draw an icon only for a work that has no visual surface.
 - **Verify:** before the decision round, a contact sheet of every capture exists and each direction's sketch uses real captures; after the build, every featured work shows its own screenshot and no drawn emblem stands in for one.
+
+### A canvas that fills a phone screen lets the page scroll past it
+
+- **Cause:** on a phone, an interactive 3D canvas that took about 70 % of the screen kept every touch (`touch-action: none`), so the visitor could not scroll past it. The layout test fired synthetic pointer events, which never go through the browser's touch-action handling, so it passed.
+- **Fix:** an interactive canvas, map or chart that takes most of a phone screen uses `touch-action: pan-y`: a vertical swipe scrolls the page, a sideways drag turns the object, two fingers still zoom. Never `none` on an element taller than about half the screen.
+- **Verify:** at 390 px with touch on (`hasTouch`, `isMobile`), swipe one finger up over the element with CDP `Input.dispatchTouchEvent`; `scrollY` grows. A sideways swipe and a pinch still work on it.
+
+
+### A header's labels are swept across every width in every language
+
+- **Cause:** a header translated into a language with longer labels (Japanese) was checked only at phone and desktop widths. Between them, the nav labels shrank and wrapped, one character per line, and the row ran off the screen at tablet widths.
+- **Fix:** give nav items `flex: none; white-space: nowrap`, so a label overflows (where a check can catch it) instead of wrapping. Below the width where every label fits in every language, show items as icons (keeping the label for screen readers), or put a group behind one button (e.g. a language globe that opens a panel). Choose breakpoints from the widest language, not English.
+- **Verify:** a script steps the viewport from 320 to 1300 px in 10 px steps for each language. At every step, the header items stay on one row inside the viewport (`scrollWidth <= innerWidth`, each item's height ≤ its target height).
+
+### A select draws its own chevron, and a focus rule never resets the background
+
+- **Cause:** a sort dropdown read oddly: large text with the native arrow tiny at the far edge. The base select style also had `select:focus { background: … }`; a drawn chevron in `background-image` would have vanished on focus.
+- **Fix:** `appearance: none`, a chevron as a background image defined as a colour token (one for light, one for dark), `padding-right` that leaves it room, sized beside its text; a select among buttons takes their height and surface. Focus and hover rules set `background-color`, never the `background` shorthand. A text field with suggestions (`input[list]`) is a select to the eye: it gets the same chevron, and `::-webkit-calendar-picker-indicator { opacity: 0 }` hides Chrome's large black triangle that shows on hover and focus.
+- **Verify:** a test reads the select's computed `appearance` and `background-image`, shown and focused; a screenshot shows the chevron next to the text.
+
+### Loading bars only hold an empty place
+
+- **Cause:** the card showed three loading bars above a meaning that had already arrived from the dictionary while the AI explanation was on its way, which read as an empty card for as long as the wait lasted.
+- **Fix:** skeleton bars only while nothing can be shown. Once part of the answer is there, show it in its place and put one quiet status line under it ("AI explanation on its way…") until the rest replaces it.
+- **Verify:** in the test with a slow second source, the first answer is visible, the bars are hidden, and the status line sits right under the shown content.
+
+
+### A latin brand face never mixes into a CJK line
+
+- **Cause:** a latin-only brand face was bundled and put first in the font stack. On a Chinese UI page its glyphs drew every digit and latin word inside Chinese lines ("10 分钟后", "12/20") in a second face with a slashed zero, and the lines looked patched.
+- **Fix:** a latin-only face goes into the stack only for latin-script UI languages. On the root, `:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(th), :lang(vi)) { --font: <system stack>; }`, with the page's `lang` set to the UI language, so a page reads in one face. Text that must look like another medium (a subtitle replay) keeps its own stack in every language.
+- **Verify:** screenshot the same screen in a CJK and a latin UI language; in the CJK one, digits and latin words beside CJK text are in the system face (no slashed zero, no second x-height), in the latin one the brand face shows.
+
+### A caption under a grid item lives in the item's cell
+
+- **Cause:** four answer buttons had their captions in a second four-column grid under them. On a phone a media rule wrapped the buttons two by two, the captions stayed in one row of four, and each caption stood under the wrong button.
+- **Fix:** a caption that belongs to one item of a grid lives in that item's cell (button and caption in one wrapper), never in a second grid that only shares the column count. Then any breakpoint that reflows the items reflows their captions with them.
+- **Verify:** at phone width, measure each caption against its item: same centre (within 4 px) and directly below it. A fault that splits them again (the cell set to `display: contents`) must fail that check.
+
+### A choice that also moves on says so
+
+- **Cause:** four grade buttons both recorded the answer and opened the next card, but nothing said so, and a learner looked for a "next" button. On the empty page after the queue, the key that moved on everywhere else did nothing.
+- **Fix:** when choosing an answer also moves on, one quiet line right above the choices says both ("How well did you remember it? Pick one to go to the next card."). Where nothing follows (a single item, the last of a queue) the line says only what the choice records, never a next step that will not come. Every key that moves on in one state (Space) also moves on in the empty state that follows the queue.
+- **Verify:** the test reads the line in the middle of a queue and on its last item, and presses the same key on the empty page and sees the next card.
+
+### One icon, one meaning, product and site alike
+
+- **Cause:** a "review now" button used two stacked rectangles meant as flashcards, and users read it as "copy". In the same change an answer button got the loop arrow that the product's site uses for "review", so one icon meant two things.
+- **Fix:** keep an icon table: one meaning per icon across the product and its site, written next to the icon set. Before adding an icon, look it up there, and compare it with the platform's stock icons it could be mistaken for (two stacked rectangles read as "copy", a loop arrow as "refresh/again").
+- **Verify:** a test reads the drawn path of the main action's icon and compares it with the table's entry; grep the icon names: each is used for one meaning only.
+
+### An item in an overview view opens in place
+
+- **Cause:** a click on an item in a visual overview (a star map of saved words) switched the page to the list view and opened the item there. To look at the next item the user had to switch back, find the place again, and click. In a big overview most groups were also unnamed shapes, because only a few items carried names.
+- **Fix:** in an overview view (a map, a chart, a sky, a canvas), a click on an item opens its detail in the same view: a card beside it on a wide screen, under it on a phone. The view keeps its state and the item stays highlighted; Esc, a close button and a click on empty space close the card. The card names the item's neighbours (its group) and they go on in place. A link to the other view is one button on the card, not the click itself. Every group in the overview carries a name (its first item), and no name is drawn under the card.
+- **Verify:** the test clicks an item and checks the view button is still pressed, the card shows the item, a neighbour on the card moves the card to it, Esc and a click on empty space close it; on a phone width the card sits below the view and the page does not scroll sideways.
+
+### A page-wide Space never overrides the focused button
+
+- **Cause:** Space was made to grade the default answer once the answer shows, so a known item is two presses. A keyboard user with focus on another answer would have got the default instead, and a press that showed the answer, held a little long, would have graded it too.
+- **Fix:** a page-wide Space or Enter shortcut never overrides a focused control: when focus is on a button or link, the key presses that one. When the same key both shows something and then acts on it (Space shows the answer, then grades it), the second action waits until what was shown has been up for a moment (about 600 ms), and a held key (`event.repeat`) never acts twice. The default answer it presses is the one styled as the default, and it shows the key as a keycap.
+- **Verify:** the test holds the key down across the delay and sees no action, presses it right after the reveal and sees none, presses it after the delay and sees the default, and with focus on another choice sees that choice pressed.
+
+### A control that can only fail is left out, with one line on what enables it
+
+- **Cause:** with no AI key and no on-device model, a review page offered three AI buttons, and each one ended in "no key yet". A new user met three dead ends on one card.
+- **Fix:** a control that can only fail in the current setup (it needs a key, an account, a model that is not there) is left out, not shown to end in an error. One quiet line where the controls would be says what they would add and links to the place that enables them; when that setup changes (in another tab too), the controls come back without a reload. Anything that works without it (a field the user can fill by hand) stays.
+- **Verify:** the test opens the page without the requirement, finds none of its controls and their shortcuts doing nothing, reads the one line and follows its link, then adds the requirement elsewhere and sees the controls within a few seconds, shorter than any periodic redraw of the page.
+
+### A control that removes itself hands the focus to what replaced it
+
+- **Cause:** a click on a "show answer" button removed the focused button, and the focus fell to the top of the page: a screen reader read nothing and Tab started again from the navigation.
+- **Fix:** when a control removes itself on activation (a "show answer" or "load more" button replaced by what it shows), the page moves the focus on purpose to the content that replaced it: the container gets `tabindex="-1"`, is focused with `preventScroll`, and has no outline of its own. Never move it to a button inside the new content when the same key that triggered the change could activate that button on its release (Space activates a focused button on keyup).
+- **Verify:** the test activates the control with the mouse and with the key, then checks `document.activeElement` is the new container and one Tab lands inside it; a held key across the change activates nothing.
+
+### A summary card says each thing once
+
+- **Cause:** a chat-bot card that summarised a request for a decision listed the asker's two questions under one heading and again, reworded, under a second heading with a near-identical name; its "known facts" restated the post; it had nine labels for a three-sentence post and a "none" line. The reader could not tell which sections added anything.
+- **Fix:** a card that summarises something for a decision is read top down, each thing once: who asks whom (one line, short names, 3 at most), what is asked (the asker's own numbered questions), why it needs a judgment, then only what the judgment still needs (✅ known / ❓ to check, a few lines, nothing the lines above already say). Two sections whose names mean nearly the same are one section. Empty fields and empty sections are hidden, never shown as "none". When a model writes the card, the prompt forbids the repeat and the code drops what it can check mechanically (an item that shares most character pairs with a question, item limits).
+- **Verify:** render the card from a real case and read each line: no fact or question appears twice, no label is empty; a test feeds a question plus its reworded "to check" item and sees it dropped, and a case with no facts shows no heading for them.
+
+
+### A highlight that moves through text changes colour only, never width
+
+- **Cause:** in a subtitle plate that shows a whole sentence, the words jumped each time the spoken part moved on. The spoken part was a heavier weight than the rest, and each spoken word had side padding for its hover background that its margin did not take back. The spoken part was wider than the same words dimmed, so the balanced line breaks changed and a word moved to the line above. A list's current row had the same cause (bolder when current).
+- **Fix:** a state that moves through running text (the spoken part, karaoke words, the current row of a list, a selected tab) changes colour, background or underline only, never weight, padding, letter-spacing or size. A word's hover padding is taken back by an equal negative margin, so the box is drawn without taking width.
+- **Verify:** a test records each word's position (a Range per word, relative to the text box) before and after the state moves, and expects them equal; faults that restore the weight or the padding each fail it.
+
+### Dimming a part lowers its emphasis, not its function
+
+- **Cause:** in a subtitle plate, the other lines of a long sentence were shown dimmed beside the spoken line as plain text. A word missed while it was spoken could not be looked up once its line had gone grey. The dimming had been designed as "context, not interactive", but the reader reads those words too.
+- **Fix:** a part shown dimmed for emphasis (context lines, past items, secondary text) keeps every action the same content has elsewhere: click, select, right-click. Only colour steps back. An action on it uses that part's own data, not the highlighted part's.
+- **Verify:** a test acts on an item in the dimmed part and checks the result carries the dimmed part's own data; a fault that renders the dimmed part as plain text and one that sends the action to the highlighted part each fail it.
+
+### A surface that redraws on arriving data never rebuilds a control under a press
+
+- **Cause:** a popover card was rebuilt with every answer that came in (dictionary, translation, AI), and its width could change. An answer landing between mousedown and mouseup replaced or moved the save button, and the browser gave no click. The answer usually lands right after the card opens, when the user reaches for the button, so the first press failed most.
+- **Fix:** a view that redraws from asynchronous data holds its redraws while a pointer is down on it, and draws the latest view right after the click (setTimeout after pointerup; also on pointercancel and window blur, so a lost release cannot freeze it). Keeping the elements and updating them in place is not enough when a width change moves them.
+- **Verify:** a test moves the mouse onto the button, presses, triggers a redraw (a data change), waits, releases, and checks the action happened; a fault that redraws during the press fails it.
+
+### A value that several consecutive rows share is shown once for the group
+
+- **Cause:** in a subtitle list, a translation made for a whole sentence was printed under each of the sentence's lines, so a long sentence stood two or three times in a row and the list doubled in length. The same panel had a button alone on a mostly empty row, a key legend always open, and a thick focus ring left on a select after a mouse choice.
+- **Fix:** when consecutive rows carry the same value (a group's translation, date, author), print it once, under the group's last row, and tighten the spacing inside the group. A lone button goes into an existing row. A legend keeps the few items used all the time and folds the rest under one line. A select chosen with the mouse gives up focus after the change (Chrome rings a select after any click); keyboard focus stays.
+- **Verify:** render the list with a multi-line group: the shared value is visible once; a fault that shows it on every row fails the test. Choose an option with the mouse and check that the select no longer has focus.

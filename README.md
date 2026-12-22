@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 10 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 59 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -48,6 +48,23 @@ Each extra rule comes from a real design session where the user found a problem 
 40. Text with three tiers (the focus, its translation, the context around it) gets three clearly different greys; the context never shares the secondary line's grey. Measure each tier's contrast on its background: the steps differ visibly and the lowest still passes AA.
 41. Walk every feature as a user: close each overlay every way and check the host page after; every loading state has a time limit, a message and a retry.
 42. A works index shows the real works: capture every work's first viewport before choosing a direction and use the captures as the imagery; never replace a work with a drawn emblem.
+43. A canvas that fills a phone screen lets the page scroll past it (`touch-action: pan-y`, never `none`); test it with a real touch swipe, not synthetic pointer events.
+44. Sweep a header across every width (320–1300 px, 10 px steps) in every language: nav labels never wrap (`white-space: nowrap`), and below the width where the widest language fits, items become icons or go behind one button.
+45. A select draws its own chevron beside its text; focus and hover rules set `background-color`, never the `background` shorthand that wipes it.
+46. Loading bars only hold an empty place: once part of an answer has arrived, show it and put one quiet status line under it.
+47. A latin-only brand face is used only for latin-script UI languages: switch the whole stack to the system face by `:lang()` for Chinese, Japanese, Korean, Thai and Vietnamese, so digits and latin words never stand in a second face inside a CJK line.
+48. A caption that belongs to one grid item lives in that item's cell, never in a parallel grid with the same column count: a breakpoint that reflows the items then reflows the captions too.
+49. When choosing an answer also moves on, say so in one line above the choices; where nothing follows, say only what the choice records. The key that moves on elsewhere also works on the empty page after the queue.
+50. One icon keeps one meaning across the product and its site; before adding one, check it against the stock icons it could be mistaken for (two stacked rectangles read as "copy").
+51. A click on an item in an overview view (a map, a chart, a sky) opens its detail on a card in that view, with its neighbours one click away; it never switches the page to another view. Every group in the overview carries a name.
+52. A page-wide Space or Enter shortcut never overrides a focused button; a key that first shows something acts on it only after it has been up for a moment, and never on a held key.
+53. A control that can only fail in the current setup (missing key, account, model) is left out; one line says what it would add and links to where to enable it, and the controls return without a reload.
+54. A control that removes itself on activation hands the focus to the content that replaced it (a focusable container, no outline), never to a button the same key could press on release.
+55. A summary card says each thing once: who asks whom, the questions, why it needs a judgment, then only what the judgment still needs; near-synonym sections merge, empty ones are hidden.
+56. A highlight that moves through running text (spoken part, current row, selected tab) changes colour, background or underline only, never weight, padding or letter-spacing, so no word moves.
+57. Dimming a part (context lines, past items) lowers its emphasis, not its function: it keeps the same click, select and menu actions, and they act on its own data.
+58. A view that redraws when data arrives holds its redraws while a pointer is down on it, so a press is never lost to a rebuilt or moved button.
+59. A value that consecutive rows share (a sentence's translation, a date) is printed once for the group, under its last row.
 
 ## Blind test result
 
