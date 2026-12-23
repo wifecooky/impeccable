@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 59 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 66 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -65,6 +65,13 @@ Each extra rule comes from a real design session where the user found a problem 
 57. Dimming a part (context lines, past items) lowers its emphasis, not its function: it keeps the same click, select and menu actions, and they act on its own data.
 58. A view that redraws when data arrives holds its redraws while a pointer is down on it, so a press is never lost to a rebuilt or moved button.
 59. A value that consecutive rows share (a sentence's translation, a date) is printed once for the group, under its last row.
+60. A screen about one object gives the object the middle and at least a third of the first viewport; panels stand at the edges and never cover its centre. On a page that teaches, the lesson continues below that first screen.
+61. A value that belongs to a part is drawn at the part: a leader line, a pin, or a two-way highlight between a row and its part.
+62. When the object carries the colour, the chrome keeps to one accent, one card shape and two faces; state colours appear only on a state. A line diagram does not carry the colour: draw it in colours that mean something.
+63. Every value on a demo screen is one an operator could read out: formatted identifiers, units, times and totals that agree; real-world facts come from a source. A page that sells never invents stock, scarcity or delivery times.
+64. An interactive stage names its gestures (drag, zoom, keys) in one line on the stage, and gives each one a button.
+65. An object screen gets its look from a picture before code, even when it is a working screen; with no image model, a static comp of the first viewport comes first.
+66. The ground is chosen against the object's tone (30 points of lightness apart) and the object casts one soft contact shadow; dark is never chosen because the subject is technical.
 
 ## Blind test result
 
