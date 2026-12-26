@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 66 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 72 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -72,6 +72,12 @@ Each extra rule comes from a real design session where the user found a problem 
 64. An interactive stage names its gestures (drag, zoom, keys) in one line on the stage, and gives each one a button.
 65. An object screen gets its look from a picture before code, even when it is a working screen; with no image model, a static comp of the first viewport comes first.
 66. The ground is chosen against the object's tone (30 points of lightness apart) and the object casts one soft contact shadow; dark is never chosen because the subject is technical.
+67. CJK body text sets its line length in `ic` (about 40ic), not `ch`.
+68. CJK and Latin are spaced one way across the site: `text-autospace` or typed spaces, never both.
+69. A number and its unit never break across a line (no-break space).
+70. A centred CJK heading does not centre its trailing full-width mark.
+71. Inline code matches the body text's x-height (`font-size-adjust`).
+72. A language switch draws its labels in the system font, so a page does not download a CJK webfont for it.
 
 ## Blind test result
 

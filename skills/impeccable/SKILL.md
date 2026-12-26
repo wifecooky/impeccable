@@ -503,3 +503,39 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Cause:** from the same reference study: all four studied screens stage the object on a light, slightly tinted ground with a soft shadow under it, including subjects whose category default is dark (engine data, a black vehicle, warehouse operations). A dark object on a light ground keeps its outline and its dark detail; the shadow makes it stand on the page instead of floating. Upstream already says that dark or light is never a default and asks for a sentence of physical scene; it says nothing about the object's own tone or its shadow.
 - **Fix:** after the scene sentence, check the object: its dominant tone and the ground differ by 30 points of lightness or more, so a dark machine gets a light ground and a pale object a mid or dark one. The object casts one soft contact shadow, in the ground's hue, in one light direction shared with the panels' shadows. A dark ground is used when the scene sentence forces it (a night-shift control room, a cinema), never because the subject is technical.
 - **Verify:** in the 1440 screenshot, take the lightness (0 to 100) of the stage's border band as the ground, and of the quarter of the centre's pixels furthest from it as the object: the two differ by 30 or more, and the strip under the object is darker than the ground beside it. Review question: "Does the object stand on the ground, or float over it?"
+
+### CJK body text sets its measure in `ic`, not `ch`
+
+- **Cause:** from a typography article on CJK and Latin text: a line-length limit in `ch` (65–75ch) counts the width of the digit 0 in the current face, and CJK faces draw 0 at different widths, so one `ch` limit gives a different number of characters per line in every font.
+- **Fix:** a paragraph that is mostly CJK sets `max-inline-size` in `ic` (the advance of one ideograph): about 40ic for body text, about 640 px at 16 px. Latin text keeps its `ch` limit.
+- **Verify:** a browser script takes every paragraph whose text is mostly CJK and divides its `clientWidth` by its computed `font-size`: the result is 40 or less at 1440.
+
+### CJK and Latin are spaced one way across the whole site
+
+- **Cause:** from a typography article on CJK and Latin text: a space typed between CJK and Latin changes width with the font and travels into copied text, and nothing says whether to type it, so pages mix typed spaces with letters set tight against the ideographs.
+- **Fix:** pick one method and write it in DESIGN.md: either `text-autospace: normal` on `:lang(zh), :lang(ja)` and no typed spaces in the copy, or typed spaces everywhere where `text-autospace` is not supported. Never both on one site.
+- **Verify:** in the rendered text, count CJK + space + Latin/digit and CJK + Latin/digit with no space: one of the two counts is 0.
+
+### A number and its unit never break across a line
+
+- **Cause:** from a typography article on CJK and Latin text: in running text, 「128 GB」 can break with GB alone at the start of the next line, and the number loses its meaning.
+- **Fix:** join a number and its unit with a no-break space (U+00A0) when the page is built, or wrap the pair in a `nowrap` span.
+- **Verify:** grep the built HTML text for a digit, an ordinary space and a unit (`GB|MB|KB|px|%|km|kg|mm|cm|ms`): the count is 0.
+
+### A centred CJK heading does not centre its trailing full-width mark
+
+- **Cause:** from a typography article on CJK and Latin text: a full-width 。 or ， carries about half an em of blank on its right. At the end of a centred heading that blank counts in the line width, so the heading's ink sits left of centre.
+- **Fix:** headings carry no sentence-final mark. When one must stay, wrap it in a span with `margin-right: -0.5em` (or use `text-spacing-trim` where it is supported).
+- **Verify:** a browser script measures the ink box of each centred heading without its trailing mark against its container's centre: the offset is 0.1em or less.
+
+### Inline code matches the body text's x-height
+
+- **Cause:** from a typography article on CJK and Latin text: a monospace face at the same `font-size` as the body looks larger and heavier, so inline code jumps out of the sentence.
+- **Fix:** set `font-size-adjust` on `code` to the body face's x-height ratio, or a smaller size (about 0.875em) where `font-size-adjust` is not supported.
+- **Verify:** in the browser, `measureText('x').actualBoundingBoxAscent` of the body face and of the code face at their computed sizes differ by 5% or less.
+
+### A language switch draws its labels in the system font
+
+- **Cause:** from a typography article on CJK and Latin text: a switch that names each language in its own script (「中文」 on an English page) makes the English page download a CJK webfont file for a few characters.
+- **Fix:** the switch's labels use the system font stack, not a webfont.
+- **Verify:** the network log of the English page has no request for a CJK webfont file.
