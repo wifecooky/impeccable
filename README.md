@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 72 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 74 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -78,6 +78,8 @@ Each extra rule comes from a real design session where the user found a problem 
 70. A centred CJK heading does not centre its trailing full-width mark.
 71. Inline code matches the body text's x-height (`font-size-adjust`).
 72. A language switch draws its labels in the system font, so a page does not download a CJK webfont for it.
+73. A popup comes from one headless-primitive wrapper per kind and renders in a portal; z-index ranks only the 2–3 in-page layers.
+74. Colours come only from tokens, in CSS and in script alike, checked by lint from the first commit.
 
 ## Blind test result
 

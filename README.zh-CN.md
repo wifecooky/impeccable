@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-这是 Paul Bakaus 的 [impeccable](https://github.com/pbakaus/impeccable) 4.13.1，在 `SKILL.md` 末尾追加了 72 条规则。这是非官方的修改版，不是上游项目。
+这是 Paul Bakaus 的 [impeccable](https://github.com/pbakaus/impeccable) 4.13.1，在 `SKILL.md` 末尾追加了 74 条规则。这是非官方的修改版，不是上游项目。
 
 每条追加规则都来自一次真实的设计过程：用户发现了问题，而原 skill 没有拦住。每条规则都按「原因 → 修复 → 验证」来写。全文在 [`patch.md`](patch.md)（英文）。
 
@@ -78,6 +78,8 @@
 70. 居中的中文标题，不把末尾的全角标点算进居中。
 71. 行内代码和正文的 x 字高对齐（`font-size-adjust`）。
 72. 语言切换器的文字用系统字体，页面不为它下载中文网络字体。
+73. 浮层每种只有一个基于 headless 原语的封装，渲染在 portal 里；z-index 只用来排页面内的两三层。
+74. 颜色只来自 token，CSS 和脚本里都一样，从第一个 commit 起由 lint 检查。
 
 ## 盲测结果
 
