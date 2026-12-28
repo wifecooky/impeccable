@@ -569,3 +569,27 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Cause:** two button rectangles were disjoint, yet a neighbouring label intercepted a tap at a shifted button’s centre. The placement algorithm had reserved only the visible dot.
 - **Fix:** in one viewport coordinate system reserve the drawn marks, axes, badges, measured labels and final interactive centres. Repack on text growth, pan, zoom and regrouping. Keep every item reachable exactly once, including items grouped under a count.
 - **Verify:** check the visible label, badge and axis rectangles for collisions. At each moved control’s bounding-box centre, `document.elementFromPoint` must return that control or a descendant. Tap the coordinates and assert the resulting detail ID. Replay with a neighbouring label across the centre and require the check to fail even while button boxes remain separate.
+
+### A product screen gets the ten-point unslop pass before its first screenshot round
+
+- **Cause:** gkurttech's "How to unslop your UI, part 1" names ten habits that make an interface read as AI-made and shows each one before and after: a coloured bar down the side of every card, helper text under every field, a modal opened from a modal, slogan copy, blocks nobody asked for, a badge on every row, content that jumps when an image loads, a small "View" link as the only target in a row, a layout invented instead of taken from real apps, and a loading state shaped unlike what loads. The craft floor and the clarify, distill, polish and operate references cover some of these, but they are read only when those commands run, so a plain build ships the habits.
+- **Fix:** on every product screen (app, dashboard, form, list, settings), before the first screenshot round:
+  1. **No side bar.** No bar down one side of a card or row, in any colour (craft floor). State goes in a label, an icon or a tint.
+  2. **Delete extra text.** Cut intro lines, helper text under a field the label already explains, and a sentence under a button that repeats it. Helper text stays only when it states a format, a limit or a consequence.
+  3. **A modal never opens a modal.** The second step (pick people, create a group, confirm a discard) happens inside the first: an inline field with suggestions, an expanding section, or undo instead of a confirm dialog.
+  4. **Plain copy.** Headings and buttons name the thing and the action: "Storage", "Backups", "Upload files", not "Room to breathe", "Sleep well tonight", "Let's go!".
+  5. **Critique, then delete more.** Of every block ask "what would the user lose without it?". A greeting, stat tiles that repeat the list, filter tabs on a short list and a metadata line on every row go unless the task needs them.
+  6. **Badges are for exceptions.** When most items are in the normal state, the normal state gets no badge (its date or text already says it). Only the state that needs attention (Delayed, Failed, Overdue) gets one.
+  7. **No layout shift.** Every image, embed and late block has its box reserved (`aspect-ratio` or a fixed height) before it loads.
+  8. **The whole row is the target.** A row that opens something is one link or button over its full width, with hover and pressed states and a chevron, not a small "View" link.
+  9. **Study real apps.** A standard flow (checkout, sign-in, settings, list and detail) keeps the order real apps use. Before building one, look at the same screen in 3 real apps (for example, the total sits right above "Place order").
+  10. **One skeleton.** The loading state has the shape of the loaded screen (the same rows, avatar circles and line lengths) and one progress indicator, not generic grey blocks.
+- **Verify:** in the browser at desktop and phone width, with realistic fixture data:
+  - 1: no element has a visible `border-left` or `border-right` wider than 1 px that differs from its other borders, and no `::before`/`::after` bar on a card edge.
+  - 2, 4, 5: read every visible string and every block; the review lists each deleted string or block, and each kept helper line names its format, limit or consequence.
+  - 3: open each modal and trigger each of its actions; `document.querySelectorAll('dialog[open], [role="dialog"], [aria-modal="true"]').length` never exceeds 1.
+  - 6: in each list, the number of badges is at most the number of items in an exception state.
+  - 7: a `PerformanceObserver` for `layout-shift` on a throttled reload records a total below 0.01 after first paint.
+  - 8: at the centre and at both ends of each row, `document.elementFromPoint` returns the row's link or button or a descendant.
+  - 9: the review names the 3 apps looked at and the order taken from them.
+  - 10: screenshots of the loading and the loaded state at the same size, laid over each other, line up row for row.

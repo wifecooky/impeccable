@@ -83,6 +83,7 @@ Each extra rule comes from a real design session where the user found a problem 
 75. A UI text role shares its font stack across controls and independent documents. Check the rendered Chinese, Latin and numeric glyphs.
 76. Test enlarged text and fallback fonts at the first layout and after reflow.
 77. Keep label boxes clear of shifted hit centres and verify which item opens on tap.
+78. Before the first screenshot round, a product screen passes ten checks against the AI look: no side bar on cards, no extra text, no modal over a modal, plain copy, delete what nobody would miss, badges only for exceptions, no layout shift, the whole row clickable, the order real apps use, a skeleton shaped like the loaded screen.
 
 ## Local type and layout checks
 
