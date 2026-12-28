@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-这是 Paul Bakaus 的 [impeccable](https://github.com/pbakaus/impeccable) 4.13.1，在 `SKILL.md` 末尾追加了 74 条规则。这是非官方的修改版，不是上游项目。
+这是 Paul Bakaus 的 [impeccable](https://github.com/pbakaus/impeccable) 4.13.1，在 `SKILL.md` 末尾追加了 77 条规则。这是非官方的修改版，不是上游项目。
 
 每条追加规则都来自一次真实的设计过程：用户发现了问题，而原 skill 没有拦住。每条规则都按「原因 → 修复 → 验证」来写。全文在 [`patch.md`](patch.md)（英文）。
 
@@ -80,6 +80,15 @@
 72. 语言切换器的文字用系统字体，页面不为它下载中文网络字体。
 73. 浮层每种只有一个基于 headless 原语的封装，渲染在 portal 里；z-index 只用来排页面内的两三层。
 74. 颜色只来自 token，CSS 和脚本里都一样，从第一个 commit 起由 lint 检查。
+75. 同一类界面文字在控件和独立文档中共用字体栈，抽查中英文和数字的实际渲染字体。
+76. 在首屏和重新排版后，用放大字号和后备字体检查布局。
+77. 标签排布要为偏移后的点击中心留空，并验证点按后打开了哪一项。
+
+## 本地字体和布局回归
+
+在装有 Playwright 和 Chromium 的环境中，从源码仓库根目录运行 `npm test`。可用 `PLAYWRIGHT` 指向其他安装目录下的 `index.mjs` 绝对路径。测试先检查 `patch.md` 与实际加载的技能是否同步，再离线验证缺陷样例和修复样例。
+
+在 Playwright 的 Chromium 页面上使用 [inspect-type.mjs](skills/impeccable/scripts/inspect-type.mjs)。`inspectType(page, selectors)` 对每个唯一匹配的选择器返回计算后的字体栈、字号、实际绘制字体和字形数。`assertRenderedFonts(samples, allowed)` 按选择器核对当前平台允许的字体，`assertTextGrowth(before, after, selectors)` 检查需要放大的文字是否真的变大。用法见[回归测试](tests/type-layout.mjs)。浏览器检查按需运行，保留上游钩子的原有行为。
 
 ## 盲测结果
 

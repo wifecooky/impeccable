@@ -7,6 +7,7 @@ This repository redistributes **impeccable 4.13.1** by Paul Bakaus (https://gith
 - `skills/impeccable/SKILL.md`: a section titled "Additions (not upstream)" is appended at the end. Its text is the same as `patch.md`.
 - `patch.md`, `README.md`, `README.zh-CN.md`, `NOTICE.md`, `install.js`, `package.json`: new files.
 - `agents/`: the 5 agent files the upstream installer writes to `~/.claude/agents/`, copied unchanged.
+- `skills/impeccable/scripts/inspect-type.mjs` and `tests/type-layout.mjs` provide local browser checks for the additional typography and layout rules.
 - No other upstream file is changed.
 
 ## Upstream third-party notices

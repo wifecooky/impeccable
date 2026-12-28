@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 74 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 77 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -80,6 +80,15 @@ Each extra rule comes from a real design session where the user found a problem 
 72. A language switch draws its labels in the system font, so a page does not download a CJK webfont for it.
 73. A popup comes from one headless-primitive wrapper per kind and renders in a portal; z-index ranks only the 2–3 in-page layers.
 74. Colours come only from tokens, in CSS and in script alike, checked by lint from the first commit.
+75. A UI text role shares its font stack across controls and independent documents. Check the rendered Chinese, Latin and numeric glyphs.
+76. Test enlarged text and fallback fonts at the first layout and after reflow.
+77. Keep label boxes clear of shifted hit centres and verify which item opens on tap.
+
+## Local type and layout checks
+
+Run `npm test` from this checkout with Playwright and Chromium available. Set `PLAYWRIGHT` to the absolute path of Playwright’s `index.mjs` to use another install. The test checks that `patch.md` and the loaded skill match, then exercises good and broken states in offline fixtures.
+
+Use [inspect-type.mjs](skills/impeccable/scripts/inspect-type.mjs) from a Playwright test on a Chromium page. `inspectType(page, selectors)` returns the computed family, pixel size and actual fonts with glyph counts for each unique selector. `assertRenderedFonts(samples, allowed)` takes approved platform families per selector. Compare successive root sizes with `assertTextGrowth(before, after, selectors)`. See the [test](tests/type-layout.mjs) for examples. The browser checks run when invoked and leave the upstream hook unchanged.
 
 ## Blind test result
 

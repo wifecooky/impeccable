@@ -461,3 +461,21 @@ These sections are not part of upstream impeccable. Each one comes from a real d
 - **Cause:** the same app defined 236 CSS variables, yet its CSS had 1333 hex values, 1023 `rgb()` or `hsl()` calls and 37 named colours, and its TS/TSX had 89 colour literals (inline `style`, SVG `fill`, string constants). About 70 later fixes did nothing but unify colours. A lint added late found more than 2,400 hits, and the old fixes themselves broke the rule, so it could not be switched on.
 - **Fix:** keep colours in one token file. stylelint: `color-no-hex`, `color-named: "never"`, and `function-disallowed-list` for `rgb`, `rgba`, `hsl` and `hsla`, with only the token file ignored. ESLint: ban hex and `rgb(`/`hsl(` in string and template literals, which also covers Tailwind's `bg-[#…]`. A disable comment for these rules is itself an error (`eslint-comments/no-restricted-disable`, `stylelint --ignore-disables`). Switch the rules on in the first commit of a new project, not later in an old one.
 - **Verify:** in a clean project the gate passes. Planting one `style={{ color: '#fff' }}`, one `'rgba(0,0,0,.5)'` string and one CSS `color: white` makes each fail once. The same `#fff` under an `eslint-disable-next-line` comment still fails.
+
+### One text role keeps its font stack across languages and documents
+
+- **Cause:** changing the root family left Chinese, Latin and digits in different faces. Controls, chart labels and badges reset the family with `font` shorthands. A reader and a mail preview had their own documents.
+- **Fix:** define one ordered stack per locale and text role. Prefer a face covering the scripts in a mixed line. Reuse the token in controls, SVG text and generated documents. Preserve intended sizes, weights, code, brand and language-switch roles. Keep local fallbacks usable when a primary face is missing.
+- **Verify:** compare each role’s computed family with its token on the built pages, open controls and independent previews. After `document.fonts.ready` inspect separate Chinese, Latin and numeral samples in the browser’s rendered fonts view. In Chromium use `scripts/inspect-type.mjs` and `assertRenderedFonts` with approved platform families. Record the actual fallbacks. A source scan alone cannot establish glyph coverage.
+
+### Enlarged text gets room before the first layout and after reflow
+
+- **Cause:** default screenshots passed while larger text clipped controls, orphaned a title suffix and crowded a fixed-width year rail. A larger root size left some labels at fixed pixel sizes.
+- **Fix:** scale the intended text roles with the root. Allow long titles to wrap at meaningful breaks. Move controls to another row or a reachable menu when space runs out. Measure the widest year and the actual label line boxes with the active fonts. Recompute after resize, language changes and font loading. Preserve browser zoom and touch sizes.
+- **Verify:** at 320, 390, 768 and 1440 CSS px, set the root text to 100%, 125% and 150% before first paint. Repeat with CJK and system fallbacks, then resize a live view. Compare intended text roles with `inspectType` and `assertTextGrowth`. Check cropped text, collisions, page overflow, both ends of scrollable controls and access to every action. Scaling a screenshot cannot exercise reflow.
+
+### Displaced controls keep their actual hit centres clear
+
+- **Cause:** two button rectangles were disjoint, yet a neighbouring label intercepted a tap at a shifted button’s centre. The placement algorithm had reserved only the visible dot.
+- **Fix:** in one viewport coordinate system reserve the drawn marks, axes, badges, measured labels and final interactive centres. Repack on text growth, pan, zoom and regrouping. Keep every item reachable exactly once, including items grouped under a count.
+- **Verify:** check the visible label, badge and axis rectangles for collisions. At each moved control’s bounding-box centre, `document.elementFromPoint` must return that control or a descendant. Tap the coordinates and assert the resulting detail ID. Replay with a neighbouring label across the centre and require the check to fail even while button boxes remain separate.

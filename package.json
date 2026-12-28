@@ -1,9 +1,10 @@
 {
   "name": "impeccable-patch",
   "version": "4.13.1-patch.2",
-  "description": "impeccable 4.13.1 with 66 extra rules, installed into Claude Code by npx github:wifecooky/impeccable",
+  "description": "impeccable 4.13.1 with additional design rules, installed into Claude Code by npx github:wifecooky/impeccable",
   "private": true,
   "license": "Apache-2.0",
   "bin": { "impeccable-patch": "install.js" },
+  "scripts": { "test": "node sync-skill.js --check && node tests/type-layout.mjs" },
   "engines": { "node": ">=18" }
 }
