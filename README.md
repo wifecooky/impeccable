@@ -2,7 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 77 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
+[impeccable](https://github.com/pbakaus/impeccable) 4.13.1 by Paul Bakaus, with 79 extra rules appended to `SKILL.md`. This is an unofficial, modified copy, not the upstream project.
 
 Each extra rule comes from a real design session where the user found a problem the skill had not stopped. Each rule is written as Cause → Fix → Verify. The full text is in [`patch.md`](patch.md).
 
@@ -84,6 +84,7 @@ Each extra rule comes from a real design session where the user found a problem 
 76. Test enlarged text and fallback fonts at the first layout and after reflow.
 77. Keep label boxes clear of shifted hit centres and verify which item opens on tap.
 78. Before the first screenshot round, a product screen passes ten checks against the AI look: no side bar on cards, no extra text, no modal over a modal, plain copy, delete what nobody would miss, badges only for exceptions, no layout shift, the whole row clickable, the order real apps use, a skeleton shaped like the loaded screen.
+79. A UI change goes to the reviewer as one HTML page: before and after side by side for every theme, language and width, from real builds, with the options and why one was chosen.
 
 ## Local type and layout checks
 

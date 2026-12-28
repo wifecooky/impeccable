@@ -503,3 +503,17 @@ These sections are not part of upstream impeccable. Each one comes from a real d
   - 8: at the centre and at both ends of each row, `document.elementFromPoint` returns the row's link or button or a descendant.
   - 9: the review names the 3 apps looked at and the order taken from them.
   - 10: screenshots of the loading and the loaded state at the same size, laid over each other, line up row for row.
+
+### A UI change goes to the reviewer as one before/after page across every theme, language and width
+
+- **Cause:** a UI change was handed over as one screenshot in one theme and one language, or as "open the app and try it". Regressions in the other themes, the longer languages and the phone width stayed out of sight, and checking them by hand cost the reviewer more time than the change. A team running many agents in parallel (Orca) found the same: the reviewer, not the code, was the bottleneck, so every UI agent there must hand in an HTML before/after per theme and language, and the reviewer only answers "yes" or "redo".
+- **Fix:** before asking for approval of any change to what users see, build one static HTML review page and send its link, not a screenshot or a request to try the app:
+  1. **Real builds.** Capture "before" from the base commit and "after" from the change, with the same fixture data. A proposal not yet built may show a mock-up only when it is labelled as one.
+  2. **Every state.** For each changed view, one row per theme × UI language × width (phone and desktop). Before and after sit side by side at the same size, and the changed region is outlined.
+  3. **Options with a reason.** When there was more than one way to do it, the page shows each option as its own column, names the recommended one and says in one line why the others lost. One option with no alternatives needs a line saying why none were worth drawing.
+  4. **Answerable at the top.** The first screen names the base and head commits and lists what the reviewer must decide (approve, reject, pick an option).
+- **Verify:** open the page in the browser and run in its console:
+  - `const b = [...document.querySelectorAll('img[data-state="before"]')], a = [...document.querySelectorAll('img[data-state="after"]')];` then `b.length === a.length && b.length === views * themes * languages * 2` (2 widths).
+  - every pair has equal `naturalWidth` and `naturalHeight`, and every `img.complete && img.naturalWidth > 0`.
+  - the file bytes of each before/after pair differ (an identical pair means the capture missed the change or the state).
+  - the page text contains both commit hashes, and each option column has a `data-why` reason or the page has the no-alternatives line.
